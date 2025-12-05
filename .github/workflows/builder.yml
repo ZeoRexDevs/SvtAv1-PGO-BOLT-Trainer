@@ -89,7 +89,7 @@ jobs:
           RCLONE_CONFIG_HASH: ${{ secrets.RCLONE_CONFIG_HASH }}
       - name: Download localVS.tar.gz from Artifact
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: localVS
           path: /data/
@@ -213,12 +213,12 @@ jobs:
         env:
           RCLONE_CONFIG_HASH: ${{ secrets.RCLONE_CONFIG_HASH }}
       - name: Download localVS.tar.gz from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: localVS
           path: /data/
       - name: Download PGOCompileGen_results from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: PGOCompileGen_results
           path: /data/svtproject/
@@ -308,17 +308,17 @@ jobs:
         env:
           RCLONE_CONFIG_HASH: ${{ secrets.RCLONE_CONFIG_HASH }}
       - name: Download localVS.tar.gz from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: localVS
           path: /data/
       - name: Download PGOCompileGen_results from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: PGOCompileGen_results
           path: /data/svtproject/
       - name: Download profraw files from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           pattern: profraw.*
           path: /data/tmp/svt-pgo-data/
@@ -447,12 +447,12 @@ jobs:
         env:
           RCLONE_CONFIG_HASH: ${{ secrets.RCLONE_CONFIG_HASH }}
       - name: Download localVS.tar.gz from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: localVS
           path: /data/
       - name: Download PGOPreBolted_results from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: PGOPreBolted_results
           path: /data/svtproject/
@@ -542,18 +542,18 @@ jobs:
         env:
           RCLONE_CONFIG_HASH: ${{ secrets.RCLONE_CONFIG_HASH }}
       - name: Download localVS.tar.gz from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           name: localVS
           path: /data/
       - name: Download PGO*_results from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           pattern: PGO*_results
           path: /data/svtproject/
           merge-multiple: true
       - name: Download fdata files from Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v6
         with:
           pattern: fdata.*
           path: /data/tmp/svt-bolt-data/
