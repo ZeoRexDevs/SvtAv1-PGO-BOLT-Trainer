@@ -105,7 +105,7 @@ jobs:
           source ${GITHUB_WORKSPACE}/99-docker-container-setup.sh 2>/dev/null
           eval 'set -o history' 2>/dev/null
       - name: Upload localVS.tar.gz as Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: localVS
           path: /data/localVS.tar.gz
@@ -138,7 +138,7 @@ jobs:
           eval 'set -o history' 2>/dev/null
       - name: Upload PGOCompileGen_results as Artifact
         if: env.PGOCompileGen == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOCompileGen_results
           path: /data/svtproject/svt-av1-psy_PGOCompileGen_*.txz
@@ -146,7 +146,7 @@ jobs:
           compression-level: 0
       - name: Upload PGOCompileGen_binaries as extra Artifact
         if: env.PGOCompileGen == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOCompileGen_binaries
           path: /data/svtproject/svt-av1-psy_PGOCompileGen_binaries.txz
@@ -249,7 +249,7 @@ jobs:
           job_name: "pgodatagen"
       - name: Upload profraw files as Artifact
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: profraw.${{env.pgo_bolt_pfx}}
           path: /data/tmp/svt-pgo-data/*.tzst
@@ -349,7 +349,7 @@ jobs:
           job_name: "pgocompileuse"
       - name: Upload PGOCompileUse_results as Artifact
         if: env.PGOCompileUse == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOCompileUse_results
           path: /data/svtproject/svt-av1-psy_PGOCompileUse_*.txz
@@ -357,7 +357,7 @@ jobs:
           compression-level: 0
       - name: Upload PGOCompileUse_binaries as extra Artifact
         if: env.PGOCompileUse == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOCompileUse_binaries
           path: /data/svtproject/svt-av1-psy_PGOCompileUse_binaries.txz
@@ -365,7 +365,7 @@ jobs:
           compression-level: 0
       - name: Upload PGOPreBolted_results as Artifact
         if: env.PGOPreBolted == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOPreBolted_results
           path: /data/svtproject/svt-av1-psy_PGOPreBolted_*.txz
@@ -373,7 +373,7 @@ jobs:
           compression-level: 0
       - name: Upload PGOPreBolted_binaries as extra Artifact
         if: env.PGOPreBolted == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: PGOPreBolted_binaries
           path: /data/svtproject/svt-av1-psy_PGOPreBolted_binaries.txz
@@ -483,7 +483,7 @@ jobs:
           job_name: "boltdatagen"
       - name: Upload fdata files as Artifact
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: fdata.${{env.pgo_bolt_pfx}}
           path: /data/tmp/svt-bolt-data/*.tzst
@@ -584,7 +584,7 @@ jobs:
           job_name: "svtboltgen"
       - name: Upload SvtPGOBolted_results as Artifact
         if: env.SvtPGOBolted == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SvtPGOBolted_results
           path: /data/svtproject/svt-av1-psy_SvtPGOBolted_*.txz
@@ -592,7 +592,7 @@ jobs:
           compression-level: 0
       - name: Upload Bolted SvtAv1EncApp as extra Artifact
         if: env.SvtPGOBolted == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SvtPGOBolted_binaries
           path: /data/svtproject/svt-av1-psy_SvtPGOBolted_binaries.txz
@@ -600,7 +600,7 @@ jobs:
           compression-level: 0
       - name: Upload Final Bolted SvtAv1EncApp Release as Artifact
         if: env.SvtPGOBolted == 'pass'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: SvtPGOBolted_finalresults
           path: /data/svtproject/svt-av1-psy-pgo-bolt-git-*.txz
